@@ -1,0 +1,182 @@
+/* Sistem Absensi Mahasiswa — stylesheet tunggal */
+:root{
+  --bg:#EEF2F5; --surface:#fff; --ink:#13232E; --muted:#5B6B77; --line:#D6DEE4;
+  --brand:#0E4A5C; --brand-ink:#fff; --brand-soft:#DCEBEF;
+  --hadir:#2E7D50; --izin:#2A68B0; --sakit:#B7791F; --alpha:#B53434; --kosong:#C9D2D9;
+  --hadir-bg:#DDF0E4; --izin-bg:#DDE9F7; --sakit-bg:#F7EBD2; --alpha-bg:#F6DCDC;
+  --radius:6px;
+  --font:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Bricolage Grotesque','Public Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0}
+h1{font-size:1.7rem;font-weight:700} h2{font-size:1.15rem;font-weight:600} h3{font-size:1rem}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #E09F3E;outline-offset:2px}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+
+/* ---- top bar ---- */
+.topbar{background:var(--brand);color:var(--brand-ink)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.brand{font:700 1.15rem var(--font-head);letter-spacing:.2px}
+.topbar .who{margin-left:auto;text-align:right;line-height:1.3}
+.topbar .who b{display:block;font-weight:600}
+.topbar .who span{font-size:.8rem;opacity:.8}
+.btn-out{color:#fff;border:1px solid rgba(255,255,255,.5);padding:.35rem .8rem;border-radius:var(--radius);text-decoration:none;font-size:.85rem}
+.btn-out:hover{background:rgba(255,255,255,.12)}
+
+main{max-width:1080px;margin:0 auto;padding:1.75rem 1.25rem 3rem}
+.page-head{margin-bottom:1.5rem}
+.page-head p{margin:.25rem 0 0;color:var(--muted)}
+section{margin-top:2rem}
+section>h2{margin-bottom:.75rem}
+
+/* ---- komponen ---- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.25rem}
+.stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.stat b{display:block;font:700 2rem/1 var(--font-head)} .stat span{color:var(--muted);font-size:.85rem}
+.alert{padding:.7rem 1rem;border-radius:var(--radius);margin-bottom:1rem;border:1px solid}
+.alert.ok{background:var(--hadir-bg);border-color:var(--hadir)} .alert.err{background:var(--alpha-bg);border-color:var(--alpha)}
+
+.btn{font:600 .9rem var(--font);border:1px solid var(--brand);background:var(--brand);color:#fff;padding:.5rem 1rem;border-radius:var(--radius);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--brand)} .btn.ghost:hover{background:var(--brand-soft)}
+.btn.danger{background:var(--alpha);border-color:var(--alpha)}
+.btn.sm{padding:.25rem .65rem;font-size:.8rem}
+
+label{display:block;font-weight:600;font-size:.85rem;margin-bottom:.25rem}
+input,select,textarea{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid #AEBAC3;border-radius:var(--radius);background:#fff;color:var(--ink)}
+.field{margin-bottom:1rem}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;align-items:end}
+
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.8rem;color:var(--muted);font-weight:600;background:#F6F8FA}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---- status & kartu presensi ---- */
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.78rem;font-weight:600}
+.st-hadir{background:var(--hadir-bg);color:var(--hadir)} .st-izin{background:var(--izin-bg);color:var(--izin)}
+.st-sakit{background:var(--sakit-bg);color:var(--sakit)} .st-alpha{background:var(--alpha-bg);color:var(--alpha)}
+.st-dibuka{background:#FBE7C2;color:#8A5A0B} .st-ditutup{background:#E4E9ED;color:var(--muted)}
+
+.strip{display:flex;flex-wrap:wrap;gap:4px}
+.cell{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;background:var(--kosong)}
+.cell.hadir{background:var(--hadir)} .cell.izin{background:var(--izin)} .cell.sakit{background:var(--sakit)} .cell.alpha{background:var(--alpha)}
+.cell.berjalan{background:#fff;color:#8A5A0B;border:2px dashed #E09F3E}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:.6rem}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+
+.mk{display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;align-items:center}
+.mk+.mk{margin-top:.75rem}
+.mk .pct{font:700 1.8rem/1 var(--font-head);text-align:right} .mk .pct small{display:block;font:400 .75rem var(--font);color:var(--muted)}
+.pct.low{color:var(--alpha)}
+.mk .counts{grid-column:1/-1;display:flex;gap:.4rem;flex-wrap:wrap}
+
+.sesi{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sesi+.sesi{margin-top:.75rem}
+.sesi.open{border-left:5px solid #E09F3E}
+.absen-form{width:100%;display:grid;gap:.7rem;margin-top:.5rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.radios{display:flex;gap:1.2rem;flex-wrap:wrap}
+.radios label{font-weight:500;display:flex;gap:.35rem;align-items:center;margin:0}
+.radios input{width:auto}
+.empty{color:var(--muted);text-align:center;padding:1.5rem}
+
+/* ---- login ---- */
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-art{background:var(--brand);color:#fff;padding:3rem;display:flex;flex-direction:column;justify-content:space-between}
+.login-art h1{font-size:2.6rem;max-width:12ch}
+.login-art p{max-width:34ch;opacity:.85}
+.demo-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:380px}
+.demo-grid span{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.14)}
+.demo-grid .h{background:#4FB57B} .demo-grid .i{background:#6A9FE0} .demo-grid .s{background:#E3B25A} .demo-grid .a{background:#E27272}
+.login-form{display:grid;place-items:center;padding:2rem;background:var(--surface)}
+.login-form form{width:100%;max-width:340px}
+.login-form h2{font-size:1.5rem;margin-bottom:.3rem}
+.login-form .btn{width:100%;padding:.7rem}
+@media (max-width:780px){
+  .login{grid-template-columns:1fr} .login-art{padding:1.75rem} .login-art h1{font-size:1.9rem} .demo-grid{display:none}
+  .mk{grid-template-columns:1fr}.mk .pct{text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){ .btn{transition:filter .15s} }
+
+/* ---- halaman detail sesi ---- */
+.aksi{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:0}
+.aksi select{width:auto;padding:.3rem .5rem}
+.aksi .ket{width:11rem;padding:.3rem .5rem}
+.nowrap{white-space:nowrap}
+.stats .stat{min-width:80px}
+/* ---- versi 2: satu POV dosen ---- */
+.st-alpa{background:var(--alpha-bg);color:var(--alpha)}
+.st-belum{background:#E4E9ED;color:var(--muted)}
+.topbar nav{display:flex;gap:1.1rem;margin-left:1.5rem}
+.topbar nav a{color:#fff;text-decoration:none;font-size:.9rem;opacity:.75;padding:.2rem 0;border-bottom:2px solid transparent}
+.topbar nav a:hover,.topbar nav a.on{opacity:1;border-color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.toolbar h2{margin:0}
+.toolbar form{display:flex;gap:.5rem;align-items:center;margin:0}
+.toolbar input[type=search]{width:16rem}
+.inline{display:inline}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:760px){.cols-2{grid-template-columns:1fr}.topbar .in{flex-wrap:wrap}.topbar nav{margin-left:0;width:100%;order:3}}
+.matrix td,.matrix th{text-align:center;padding:.4rem .5rem}
+.matrix td:first-child,.matrix th:first-child,.matrix td:nth-child(2),.matrix th:nth-child(2){text-align:left}
+.matrix .badge{min-width:1.7rem;text-align:center;padding:.1rem .3rem}
+.radios.row{gap:.9rem}
+.radios .r-hadir{color:var(--hadir)} .radios .r-izin{color:var(--izin)} .radios .r-sakit{color:var(--sakit)} .radios .r-alpa{color:var(--alpha)}
+.sticky-save{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:.8rem 1.25rem;margin:1rem -1.25rem -1.1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+
+/* ---- panel kiri halaman login ---- */
+.login-art{
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:3rem 2rem;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.10), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(224,159,62,.18), transparent 40%),
+    linear-gradient(160deg, #0E4A5C 0%, #0A3644 100%);
+}
+.login-art::before{               /* pola titik halus */
+  content:""; position:absolute; inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(circle at center, transparent 30%, #000 85%);
+          mask-image:radial-gradient(circle at center, transparent 30%, #000 85%);
+}
+.orb{position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.14)}
+.orb-1{width:520px; height:520px; top:-180px; right:-160px}
+.orb-2{width:340px; height:340px; bottom:-120px; left:-100px; border-color:rgba(224,159,62,.35)}
+
+.art-content{position:relative; z-index:1; max-width:30rem}
+.art-icon{
+  width:84px; height:84px; margin:0 auto 1.5rem; border-radius:22px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+  display:grid; place-items:center;
+}
+.art-icon svg{width:44px; height:44px}
+
+.login-art h1{
+  font-size:clamp(1.9rem, 3.2vw, 2.8rem); max-width:none;
+  letter-spacing:.04em; text-wrap:balance; margin:0 0 1rem;
+}
+.login-art .art-sub{max-width:34ch; margin:0 auto; opacity:.88; line-height:1.7}
+
+.art-steps{
+  list-style:none; margin:2.25rem 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:.75rem;
+}
+.art-steps b{
+  display:grid; place-items:center; width:34px; height:34px; margin:0 auto .5rem;
+  border-radius:50%; background:#E09F3E; color:#13232E;
+  font:700 .95rem var(--font-head);
+}
+.art-steps span{font-size:.8rem; opacity:.9}
+
+@media (max-width:780px){
+  .login-art{padding:2.25rem 1.25rem}
+  .art-icon{width:64px; height:64px; margin-bottom:1rem}
+  .art-steps{grid-template-columns:repeat(2, 1fr)}
+}
