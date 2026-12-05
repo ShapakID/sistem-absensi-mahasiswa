@@ -19,6 +19,20 @@ Sistem absensi mahasiswa berbasis web menggunakan **CodeIgniter 4 (PHP 8.3)** ya
 5. **Sesi Pertemuan & Pencatatan Kehadiran** — Buat pertemuan (1–16) dan catat status `hadir`, `izin`, `sakit`, `alpa` dengan validasi anti-duplikat.
 6. **Laporan & Rekap** — Rekap kehadiran per mata kuliah (`v_rekap_matkul`) dan per pertemuan (`v_rekap_pertemuan`).
 
+## Tangkapan Layar
+
+| 1. Login Dosen | 2. Dashboard Dosen |
+|---|---|
+| ![Login Dosen](docs/images/01-login-masuk-dosen.jpg) | ![Dashboard Dosen](docs/images/02-dashboard-dosen.jpg) |
+
+| 3. Data Mahasiswa | 4. Mata Kuliah |
+|---|---|
+| ![Data Mahasiswa](docs/images/03-data-mahasiswa.jpg) | ![Mata Kuliah](docs/images/04-mata-kuliah.jpg) |
+
+| 5. Laporan Kehadiran | 6. Detail Laporan (RPL301) |
+|---|---|
+| ![Laporan Kehadiran](docs/images/05-laporan.jpg) | ![Detail Laporan RPL301](docs/images/06-laporan-detail-rpl301.jpg) |
+
 ## Struktur Folder
 - `src/`: Aplikasi utama **CodeIgniter 4** (`app/`, `public/`, `api/`, `tests/`, `composer.json`, `vercel.json`).
   - `src/app/Database/db_absensi.sqlite`: Database SQLite bawaan (konversi dari `db_absensi.sql`) untuk fallback demo di Vercel.
