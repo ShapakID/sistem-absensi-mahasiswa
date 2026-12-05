@@ -199,4 +199,16 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+            if (! empty($_SERVER['HTTP_HOST']) && str_starts_with($this->baseURL, 'http://localhost')) {
+                $this->baseURL = 'https://' . $_SERVER['HTTP_HOST'] . '/';
+            }
+            $this->indexPage = '';
+        }
+    }
 }
