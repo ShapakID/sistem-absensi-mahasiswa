@@ -15,7 +15,7 @@ class AuthController extends BaseController
             return redirect()->to('dosen/dashboard');
         }
 
-        return view('auth/login');
+        return view('Auth/login');
     }
 
     /** POST /login */
