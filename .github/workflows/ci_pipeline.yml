@@ -36,7 +36,12 @@ jobs:
         with:
           php-version: "8.3"
           extensions: intl, mbstring, json, mysqlnd, curl
-          coverage: none
+          # Jangan pakai coverage: none. src/phpunit.dist.xml mengaktifkan
+          # laporan coverage dan failOnWarning="true", jadi tanpa driver
+          # coverage PHPUnit memberi warning "No code coverage driver
+          # available" dan keluar dengan exit code 1, padahal semua
+          # test lolos. Xdebug menyediakan driver itu.
+          coverage: xdebug
 
       - name: Validate composer.json
         run: composer validate --strict
