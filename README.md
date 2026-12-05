@@ -4,6 +4,17 @@ Sistem absensi mahasiswa berbasis web menggunakan **CodeIgniter 4 (PHP 8.3)** ya
 
 **Demo Live (Vercel):** https://sistem-absensi-mahasiswa-two.vercel.app/
 
+## Anggota Kelompok 2
+
+| No | Nama | NIM |
+|---|---|---|
+| 1 | Moh. Abdi Ramadhan | `F5212510001` |
+| 2 | Khatamarrasyid | `F5212510002` |
+| 3 | Aryadana Agung Karama | `F5212510013` |
+| 4 | Shafairunizar Neirabista Ekazura | `F5212510018` |
+| 5 | Muhammad Alfaizan Rifatullah | `F5212520036` |
+| 6 | Moh. Daffa Setiawan | `F5212520039` |
+
 ## Akun Demo Dosen
 
 | NIP | Nama | Kata Sandi |
