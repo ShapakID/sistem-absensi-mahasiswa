@@ -2,7 +2,7 @@
 name: CI Pipeline - Sistem Absensi Mahasiswa
 
 # Disesuaikan dengan isi repo per 5 Des 2026:
-# - Aplikasi utama ada di src/ dan memakai CodeIgniter 4 (PHP 8.2)
+# - Aplikasi utama ada di src/ dan memakai CodeIgniter 4 (PHP 8.2+)
 # - Test memakai PHPUnit, config di src/phpunit.dist.xml
 # - Tidak ada package.json / next.config di repo, jadi workflow Next.js
 #   (npm ci / npm run build) akan gagal di repo ini.
@@ -10,6 +10,9 @@ name: CI Pipeline - Sistem Absensi Mahasiswa
 #   jadi job deploy Vercel sengaja tidak diaktifkan di file ini.
 #   Kalau tim memang mau deploy ke Vercel, perlu proyek Next.js
 #   terpisah atau vercel.json + runtime PHP khusus.
+# - PENTING: pakai PHP 8.3, bukan 8.2. src/composer.lock mengunci
+#   laminas/laminas-escaper 2.19.0 yang butuh PHP ~8.3 || ~8.4,
+#   jadi composer install di PHP 8.2 gagal dengan exit code 2.
 
 on:
   push:
@@ -28,10 +31,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup PHP 8.2
+      - name: Setup PHP 8.3
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: "8.3"
           extensions: intl, mbstring, json, mysqlnd, curl
           coverage: none
 
