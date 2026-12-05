@@ -1,1 +1,0 @@
-{"buildCommand":"composer install --working-dir=src --no-dev --optimize-autoloader","framework":null,"functions":{"api/index.php":{"runtime":"vercel-php@0.7.3"}},"routes":[{"dest":"/api/index.php","src":"/(.*)"}],"version":2}
