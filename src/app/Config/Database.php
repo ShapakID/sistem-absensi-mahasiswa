@@ -200,5 +200,36 @@ class Database extends Config
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
+
+        if (
+            ENVIRONMENT !== 'testing'
+            && (getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']))
+            && $this->default['hostname'] === 'localhost'
+            && $this->default['database'] === ''
+        ) {
+            $seedDb = APPPATH . 'Database/db_absensi.sqlite';
+            $tmpDb  = '/tmp/db_absensi.sqlite';
+
+            if (! is_file($tmpDb) && is_file($seedDb)) {
+                @copy($seedDb, $tmpDb);
+            }
+
+            $this->default = [
+                'database'    => $tmpDb,
+                'DBDriver'    => 'SQLite3',
+                'DBPrefix'    => '',
+                'DBDebug'     => true,
+                'swapPre'     => '',
+                'failover'    => [],
+                'foreignKeys' => true,
+                'busyTimeout' => 1000,
+                'synchronous' => null,
+                'dateFormat'  => [
+                    'date'     => 'Y-m-d',
+                    'datetime' => 'Y-m-d H:i:s',
+                    'time'     => 'H:i:s',
+                ],
+            ];
+        }
     }
 }
